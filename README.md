@@ -236,7 +236,7 @@ bash
 sudo apt update
 sudo apt install git flex bison build-essential -y
 
-git clone https://github.com/YOUR_USERNAME/calculator.git
+git clone https://github.com/Mohammed-Arman-Alam/Compiler-Lab.git
 
 cd calculator
 
