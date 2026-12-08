@@ -2,9 +2,11 @@ Multi-Base Calculator
 
 A command-line calculator developed using C, Flex (Lex), and Bison (Yacc). It supports arithmetic operations, mathematical functions, variable assignments, bitwise operations, and multiple number systems.
 
+The calculator can evaluate expressions using decimal, binary, octal, and hexadecimal numbers and display integer results in multiple formats.
+
 Features
 Basic Arithmetic: Addition (+), subtraction (-), multiplication (*), division (/), and modulo (%).
-Power Operation: Exponentiation using ^.
+Power Operation: Exponentiation using (^).
 Bitwise Operations: AND (&), OR (|), left shift (<<), and right shift (>>).
 Multiple Number Systems: Supports decimal, binary, octal, and hexadecimal numbers.
 Variable Assignment: Store values in variables and reuse them in expressions.
@@ -32,11 +34,11 @@ calculator/
 
 Installation and Setup
 
-Follow these instructions to run the calculator on a new Ubuntu or Debian-based Linux computer after cloning this repository.
+Follow these instructions to run the calculator on a new Ubuntu or Debian-based Linux computer.
 
 Step 1: Install Required Dependencies
 
-Open a terminal and update the package list:
+First, update the package list:
 
 bash
 sudo apt update
@@ -57,16 +59,16 @@ Clone the project from GitHub:
 bash
 git clone https://github.com/Mohammed-Arman-Alam/Compiler-Lab.git
 
-
-Replace YOUR_USERNAME with the GitHub account username that owns the repository.
-
 Step 3: Enter the Project Directory
+
+Navigate to the calculator directory:
+
 bash
 cd calculator
 
 Step 4: Generate the Parser Files Using Bison
 
-Run:
+Run the following command:
 
 bash
 bison -y -d calculator.y
@@ -89,13 +91,13 @@ This generates:
 lex.yy.c
 Step 6: Compile the Calculator
 
-Run:
+Compile the generated C files using GCC:
 
 bash
 gcc lex.yy.c y.tab.c -o calculator -lm
 
 
-The -lm option links the C mathematical library, which is required for mathematical functions such as sqrt(), sin(), and cos().
+The -lm option links the C mathematical library, which is required for functions such as sqrt(), sin(), and cos().
 
 Step 7: Run the Calculator
 
@@ -123,6 +125,9 @@ calc> 10 / 4
 = 2.5
 
 2. Power Operations
+
+Use the ^ operator for exponentiation.
+
 text
 calc> 2 ^ 10
 = 1024
@@ -130,9 +135,9 @@ calc> 2 ^ 10
 calc> -2 ^ 2
 = -4
 
-3. Number System Support
+3. Multiple Number Systems
 
-The calculator accepts the following number formats:
+The calculator supports four number systems:
 
 Number System	Prefix	Example
 Decimal	None	42
@@ -145,7 +150,9 @@ Example:
 text
 calc> 0xFF + 0b101 + 0o17
 = 275
-  hex: 0x113   oct: 0o423   bin: 0b100010011
+  hex: 0x113
+  oct: 0o423
+  bin: 0b100010011
 
 4. Variable Assignment
 
@@ -159,6 +166,17 @@ calc> x * 2 + 1
 = 21
 
 5. Bitwise Operations
+
+The calculator supports the following bitwise operators:
+
+Operator	Operation	Example
+&	Bitwise AND	12 & 10
+`	`	Bitwise OR
+<<	Left Shift	1 << 4
+>>	Right Shift	16 >> 2
+
+Examples:
+
 text
 calc> 12 & 10
 = 8
@@ -171,7 +189,7 @@ calc> 1 << 4
 
 6. Mathematical Functions
 
-The calculator supports:
+The calculator supports the following mathematical functions:
 
 Function	Description
 sin(x)	Sine
@@ -182,7 +200,7 @@ log(x)	Natural logarithm
 log10(x)	Base-10 logarithm
 abs(x)	Absolute value
 
-Example:
+Examples:
 
 text
 calc> sqrt(25)
@@ -201,18 +219,27 @@ Note: Trigonometric functions use radians rather than degrees.
 
 The calculator handles errors without terminating the program.
 
-Examples include:
+Some examples of supported error handling:
+
+Division by zero:
 
 text
 calc> 10 / 0
 Error: division by zero
 
+
+Undefined variable:
+
+text
 calc> y + 1
 Error: variable 'y' has no value yet
 
+
+Other invalid expressions and mathematical operations are also handled.
+
 8. Exit the Calculator
 
-Type either command to exit:
+Type either of the following commands to exit:
 
 text
 quit
@@ -228,26 +255,36 @@ You can also press Ctrl + D to send the end-of-input signal.
 
 Running on Another Computer
 
-Whenever you download or clone this project onto another Ubuntu computer, you only need to install the dependencies and follow the compilation steps.
+Whenever you clone or download this project onto another Ubuntu computer, you only need to install the dependencies and compile the source files.
 
-The complete command sequence is:
-
+Complete Command Sequence
 bash
+# Update package list
 sudo apt update
+
+# Install dependencies
 sudo apt install git flex bison build-essential -y
 
+# Clone the repository
 git clone https://github.com/Mohammed-Arman-Alam/Compiler-Lab.git
 
+# Enter the calculator directory
 cd calculator
 
+# Generate parser files
 bison -y -d calculator.y
+
+# Generate lexer
 flex calculator.l
+
+# Compile the calculator
 gcc lex.yy.c y.tab.c -o calculator -lm
 
+# Run the calculator
 ./calculator
 
 
-Important: The generated files and executable can be regenerated from the original .l and .y source files. Therefore, recompiling the project is recommended after cloning it onto another computer.
+Important: The generated files and executable can be regenerated from the original .l and .y source files. Therefore, recompiling the project after cloning it onto another computer is recommended.
 
 Important Notes
 ^ represents exponentiation (power), not bitwise XOR.
@@ -256,7 +293,11 @@ Shift amounts must be between 0 and 62.
 Trigonometric functions use radians.
 Variable names are case-sensitive.
 The calculator supports up to 100 variables.
-Integer results are displayed in hexadecimal, octal, and binary formats.
+Integer results are displayed in decimal, hexadecimal, octal, and binary formats.
 Author
 
 Developed as a C programming project using Flex and Bison.
+
+License
+
+This project is available for educational and learning purposes.
