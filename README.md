@@ -55,7 +55,7 @@ Step 2: Clone the Repository
 Clone the project from GitHub:
 
 bash
-git clone https://github.com/YOUR_USERNAME/calculator.git
+git clone https://github.com/Mohammed-Arman-Alam/Compiler-Lab.git
 
 
 Replace YOUR_USERNAME with the GitHub account username that owns the repository.
